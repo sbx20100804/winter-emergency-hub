@@ -9,6 +9,15 @@ first-aid guidance, and emergency contacts.
 - **Stack:** pure HTML + CSS + JavaScript. No build step, no frameworks, no API keys, no paid services.
 - **Languages:** English and Chinese (in-app language switcher).
 
+## Screenshots
+
+![Hero — live weather and storm readiness at a glance](screenshots/01-hero.png)
+![Live weather — current conditions, 24h trend, hazard alerts](screenshots/02-weather.png)
+![Storm prep checklist — 29 items, progress saved locally](screenshots/03-checklist.png)
+![72-hour emergency kit builder — sized to your household](screenshots/04-supplies.png)
+![Cold-weather first aid — hypothermia and frostbite guides](screenshots/05-first-aid.png)
+![Emergency contacts — auto-localized to your region](screenshots/06-contacts.png)
+
 ## Features
 
 1. **Live weather & severe weather alerts** — powered by the free [Open-Meteo](https://open-meteo.com/)
