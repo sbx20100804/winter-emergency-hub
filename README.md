@@ -23,9 +23,10 @@ first-aid guidance, and emergency contacts.
    first aid, tools, special-needs sections). Copy to clipboard or print.
 4. **Cold-weather first aid** — quick-reference cards for hypothermia and frostbite:
    warning signs, what to do, what NOT to do, and when to call 911.
-5. **Emergency contacts** — 911, 211 (warming centers & local help), Poison Control,
-   FEMA, Red Cross, and 311, plus how to find a warming center. Clearly marked as US
-   examples — users are told to confirm local information for their area.
+5. **Emergency contacts** — automatically localized to the visitor's region (10 regions:
+   US, China, Canada, UK, EU, Japan, Korea, Hong Kong, Taiwan, Australia — detected from
+   timezone, with a manual override). US numbers include 911, 211 (warming centers & local
+   help), Poison Control, FEMA, Red Cross, and 311, plus how to find a warming center.
 6. **Bilingual UI** — switch between English and Chinese; preference saved.
 
 ## Design
