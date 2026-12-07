@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Winter Emergency Hub — Alerts, Storm Prep &amp; Cold-Weather Safety</title>
+<meta name="description" content="Live winter weather alerts, a storm prep checklist, a personalized emergency kit builder, and cold-weather first aid guidance for hypothermia and frostbite." />
+<meta name="theme-color" content="#0f172a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Lexend:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" />
+<link rel="preconnect" href="https://api.open-meteo.com" />
+<link rel="preconnect" href="https://geocoding-api.open-meteo.com" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23090f12'/%3E%3Cg stroke='%232dd4bf' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 4v16M4.5 8l15 8M19.5 8l-15 8'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#weather" data-i18n="skipLink">Skip to main content</a>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 2v20M3.5 6.8l17 10.4M20.5 6.8l-17 10.4"/><path d="M12 6l-2.2-2.2M12 6l2.2-2.2M12 18l-2.2 2.2M12 18l2.2 2.2M6.4 9.1L3.9 8.4M6.4 9.1l-.7-2.5M17.6 14.9l2.5.7M17.6 14.9l.7 2.5M6.4 14.9l-2.5.7M6.4 14.9l-.7 2.5M17.6 9.1l2.5-.7M17.6 9.1l.7-2.5"/></g></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.2M12 16.6h.01"/></g></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9.5a2.75 2.75 0 1 0-2.7-3.3"/><path d="M3 16h12.5a2.75 2.75 0 1 1-2.7 3.3"/><path d="M3 12h17"/></g></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4.5a2 2 0 1 0-4 0v10.3a4.2 4.2 0 1 0 4 0Z"/><path d="M12 8.5v7.8"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5 20 20"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 6.5V5.2A2.2 2.2 0 0 0 12.8 3H5.2A2.2 2.2 0 0 0 3 5.2v7.6A2.2 2.2 0 0 0 5.2 15h1.3"/></g></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="2"/><path d="M7 14h10v6.5H7z"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.5h2.6l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.6a2.2 2.2 0 0 1-2.4 2.2A16.4 16.4 0 0 1 4 5.9 2.2 2.2 0 0 1 6.2 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.5V9h-5.5"/></g></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2s6 6.2 6 10.2a6 6 0 0 1-12 0c0-4 6-10.2 6-10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></g></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 19.5h9.2a3.8 3.8 0 0 0 .3-7.6 5.5 5.5 0 0 0-10.6-.7 4.2 4.2 0 0 0 1.1 8.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloud-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="2.9"/><path d="M8.5 2.2v1.4M2.7 8h1.4M4.4 3.9l1 1M12.6 3.9l-1 1"/><path d="M9.5 19.6h8a3.3 3.3 0 0 0 .2-6.6 4.8 4.8 0 0 0-9.2-.6 3.7 3.7 0 0 0 1 7.2Z"/></g></symbol>
+  <symbol id="i-fog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 10.5h13M4 14h16M6.5 17.5h11"/></g></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15.5h9.2a3.8 3.8 0 0 0 .3-7.6 5.5 5.5 0 0 0-10.6-.7 4.2 4.2 0 0 0 1.1 8.3Z"/><path d="M9 18.4 8 21M13 18.4 12 21M17 18.4 16 21"/></g></symbol>
+  <symbol id="i-ice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15.5h9.2a3.8 3.8 0 0 0 .3-7.6 5.5 5.5 0 0 0-10.6-.7 4.2 4.2 0 0 0 1.1 8.3Z"/><path d="M12 18v3M9.5 19.5h5M9.9 17.9l4.2 2.2M14.1 17.9l-4.2 2.2"/></g></symbol>
+  <symbol id="i-snowfall" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 14.5h9.2a3.8 3.8 0 0 0 .3-7.6 5.5 5.5 0 0 0-10.6-.7 4.2 4.2 0 0 0 1.1 8.3Z"/><path d="M8.5 17.5v3M12 17.5v3M15.5 17.5v3M7 19h3M10.5 19h3M14 19h3"/></g></symbol>
+  <symbol id="i-thunder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 14.5h9.2a3.8 3.8 0 0 0 .3-7.6 5.5 5.5 0 0 0-10.6-.7 4.2 4.2 0 0 0 1.1 8.3Z"/><path d="M13 16.5 10 21h4l-2 3.2"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9.5 21v-6h5v6"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4s-7.6-4.6-7.6-9.6a4.3 4.3 0 0 1 7.6-2.7 4.3 4.3 0 0 1 7.6 2.7c0 5-7.6 9.6-7.6 9.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 5.8v5.4c0 4.4 2.9 7.6 7 9.6 4.1-2 7-5.2 7-9.6V5.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 11.8 2.1 2.2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#i-snow"/></svg></span>
+      <span class="brand-text">
+        <strong data-i18n="brandTitle">Winter Emergency Hub</strong>
+        <span data-i18n="brandSub">Hackstead · Winterfest</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary sections">
+      <a href="#weather" data-section="weather" data-i18n="navWeather">Weather</a>
+      <a href="#checklist" data-section="checklist" data-i18n="navPrep">Prep</a>
+      <a href="#kit" data-section="kit" data-i18n="navKit">Kit</a>
+      <a href="#firstaid" data-section="firstaid" data-i18n="navFirstAid">First aid</a>
+      <a href="#contacts" data-section="contacts" data-i18n="navContacts">Contacts</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="motion-btn" id="motionToggleBtn" aria-pressed="false" data-i18n="motionOffBtn">Reduce motion</button>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button type="button" class="unit-btn" data-unit="C" aria-pressed="true">°C</button>
+        <button type="button" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+      </div>
+      <a class="sos-pill" id="headerSosBtn" href="tel:911" aria-label="Emergency call 911" data-i18n-aria="sosAria">
+        <svg aria-hidden="true"><use href="#i-phone"/></svg>
+        <span id="headerSosNum">911</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ TOP LIVE WEATHER STRIP ============ -->
+<section class="live-strip" id="liveStrip" aria-label="Live weather status bar">
+  <div class="wrap live-strip-inner">
+    <div class="strip-risk" id="stripRiskBadge" data-risk="normal">
+      <span class="strip-risk-dot" aria-hidden="true"></span>
+      <span id="stripRiskLabel">Normal</span>
+    </div>
+
+    <div class="strip-metrics">
+      <div class="strip-item">
+        <span class="strip-k" data-i18n="stripTemp">Temp</span>
+        <strong class="strip-v" id="stripTemp">—</strong>
+      </div>
+      <div class="strip-item">
+        <span class="strip-k" data-i18n="stripFeels">Feels</span>
+        <strong class="strip-v" id="stripFeels">—</strong>
+      </div>
+      <div class="strip-item">
+        <span class="strip-k" data-i18n="stripPrecip">Snow/Precip</span>
+        <strong class="strip-v" id="stripPrecip">—</strong>
+      </div>
+      <div class="strip-item">
+        <span class="strip-k" data-i18n="stripWind">Wind</span>
+        <strong class="strip-v" id="stripWind">—</strong>
+      </div>
+    </div>
+
+    <a class="strip-spark-wrap" href="#nowHeading" aria-label="Jump to 24-hour forecast">
+      <span class="strip-k" data-i18n="strip24h">24h trend</span>
+      <svg class="strip-spark" id="stripSparkline" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ HERO + WEATHER ============ -->
+<section class="hero" id="weather">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-top-row">
+      <p class="eyebrow"><svg aria-hidden="true"><use href="#i-shield"/></svg> <span data-i18n="eyebrow">Winter Emergency Services</span></p>
+      <div class="region-pill" id="regionBadge" aria-live="polite">
+        <svg aria-hidden="true"><use href="#i-pin"/></svg>
+        <span class="region-prefix" data-i18n="regionDetectedPrefix">Region:</span>
+        <select id="regionSelect" class="region-select" aria-label="Select country or region" data-i18n-aria="regionSelectAria"></select>
+        <span class="region-tag" id="regionSourceTag" data-i18n="regionAutoTag">Auto-detected</span>
+      </div>
+    </div>
+
+    <h1 data-i18n-html="heroTitleHtml">Know the storm.<br><span>Be ready before it hits.</span></h1>
+    <p class="hero-sub" data-i18n="heroSub">Live winter conditions and hazard thresholds for your city, a persistent storm-prep checklist, a household kit calculator, and cold-weather first aid — built for clarity under pressure.</p>
+
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <label class="visually-hidden" for="cityInput" data-i18n="searchPlaceholder">Search a city</label>
+      <div class="search-field">
+        <svg class="search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="cityInput" name="city" type="text" placeholder="Search a city, e.g. Minneapolis" data-i18n-placeholder="searchPlaceholder" inputmode="search"
+               aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" />
+        <button type="button" class="locate-btn" id="geoBtn" title="Use my current location" data-i18n-title="locateTitle" aria-label="Use my current location">
+          <svg aria-hidden="true"><use href="#i-pin"/></svg><span class="locate-label" data-i18n="locateBtn">My location</span>
+        </button>
+      </div>
+      <button type="submit" class="btn btn-primary" id="searchBtn" data-i18n="searchBtn">Check conditions</button>
+      <ul class="suggestions" id="suggestions" role="listbox" aria-label="City matches" hidden></ul>
+    </form>
+
+    <div class="quick-cities" id="quickCities" aria-label="Quick city presets">
+      <span class="quick-label" data-i18n="quickLabel">Quick check:</span>
+      <button type="button" data-city="Minneapolis" data-i18n="quickMinneapolis">Minneapolis</button>
+      <button type="button" data-city="Chicago" data-i18n="quickChicago">Chicago</button>
+      <button type="button" data-city="Denver" data-i18n="quickDenver">Denver</button>
+      <button type="button" data-city="Boston" data-i18n="quickBoston">Boston</button>
+      <button type="button" data-city="Anchorage" data-i18n="quickAnchorage">Anchorage</button>
+    </div>
+  </div>
+</section>
+
+<div class="wrap weather-body">
+
+  <!-- Alert banner -->
+  <div id="alertRegion" class="alert-region" aria-live="polite" aria-atomic="true">
+    <div class="alert-loading">
+      <span class="spinner" aria-hidden="true"></span> <span data-i18n="alertLoading">Loading conditions and checking for winter hazards…</span>
+    </div>
+  </div>
+
+  <!-- Current conditions -->
+  <section class="panel conditions" aria-labelledby="nowHeading">
+    <div class="cond-head">
+      <div>
+        <h2 id="nowHeading" class="panel-title" data-i18n="nowHeading">Current conditions</h2>
+        <p class="place-line">
+          <svg aria-hidden="true"><use href="#i-pin"/></svg>
+          <span id="nowPlace">—</span>
+          <span class="place-region-pill" id="placeRegionPill" hidden></span>
+        </p>
+      </div>
+      <div class="cond-actions">
+        <span class="updated" id="nowUpdated"></span>
+        <button type="button" class="icon-btn" id="refreshBtn" title="Refresh weather" data-i18n-title="refreshTitle" aria-label="Refresh weather">
+          <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cond-grid">
+      <div class="now-card">
+        <div class="now-icon" id="nowIcon"><svg aria-hidden="true"><use href="#i-cloud"/></svg></div>
+        <div class="now-main">
+          <div class="now-temp"><span id="nowTemp">—</span><span class="now-unit" id="nowUnit">°C</span></div>
+          <p class="now-cond" id="nowCondition" data-i18n="loadingText">Loading…</p>
+          <p class="now-range" id="nowRange"></p>
+        </div>
+      </div>
+
+      <dl class="metrics" id="metrics">
+        <div class="metric"><dt><svg aria-hidden="true"><use href="#i-temp"/></svg> <span data-i18n="mFeels">Feels like</span></dt><dd id="mFeels">—</dd></div>
+        <div class="metric"><dt><svg aria-hidden="true"><use href="#i-wind"/></svg> <span data-i18n="mWind">Wind</span></dt><dd id="mWind">—</dd></div>
+        <div class="metric"><dt><svg aria-hidden="true"><use href="#i-wind"/></svg> <span data-i18n="mGust">Gusts</span></dt><dd id="mGust">—</dd></div>
+        <div class="metric"><dt><svg aria-hidden="true"><use href="#i-snowfall"/></svg> <span data-i18n="mSnow">Snowfall (1 h)</span></dt><dd id="mSnow">—</dd></div>
+        <div class="metric"><dt><svg aria-hidden="true"><use href="#i-drop"/></svg> <span data-i18n="mPrecip">Precipitation</span></dt><dd id="mPrecip">—</dd></div>
+        <div class="metric"><dt><svg aria-hidden="true"><use href="#i-cloud"/></svg> <span data-i18n="mHumidity">Humidity</span></dt><dd id="mHumidity">—</dd></div>
+        <div class="metric"><dt><svg aria-hidden="true"><use href="#i-sun"/></svg> <span data-i18n="mSun">Daylight</span></dt><dd id="mSun">—</dd></div>
+        <div class="metric"><dt><svg aria-hidden="true"><use href="#i-sun"/></svg> <span data-i18n="mUV">UV index (max)</span></dt><dd id="mUV">—</dd></div>
+      </dl>
+    </div>
+
+    <div class="hourly-block">
+      <div class="hourly-head">
+        <h3 data-i18n="next24h">Next 24 hours</h3>
+        <p id="hourlySummary" class="hourly-summary"></p>
+      </div>
+      <div class="chart-wrap">
+        <svg class="temp-chart" id="hourlyChart" viewBox="0 0 480 86" preserveAspectRatio="none" role="img" aria-label="Temperature trend for the next 24 hours"></svg>
+        <div class="hourly-track" id="hourlyTrack" tabindex="0" aria-label="Hourly forecast, scroll horizontally"></div>
+      </div>
+      <p class="data-credit" data-i18n-html="dataCreditHtml">Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (free, no API key). Times shown in the city's local timezone.</p>
+    </div>
+  </section>
+
+  <!-- ============ WIND CHILL ESTIMATOR (OFFLINE) ============ -->
+  <section class="panel wc-panel" id="windchill" aria-labelledby="wcHeading">
+    <div class="panel-head">
+      <div>
+        <h2 id="wcHeading" class="panel-title" data-i18n="wcTitle">Wind chill &amp; frostbite estimator</h2>
+        <p class="panel-sub" data-i18n="wcSub">Works offline. Estimate how fast exposed skin can freeze under any temperature and wind speed.</p>
+      </div>
+      <div class="panel-head-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="wcSyncBtn">
+          <svg aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="wcSyncBtn">Use current city</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="wc-grid">
+      <div class="wc-controls">
+        <div class="wc-control">
+          <div class="wc-control-head">
+            <label for="wcTempRange" data-i18n="wcTempLabel">Air temperature</label>
+            <output id="wcTempVal" for="wcTempRange">-10°C</output>
+          </div>
+          <input type="range" id="wcTempRange" min="-40" max="10" step="1" value="-10" />
+        </div>
+
+        <div class="wc-control">
+          <div class="wc-control-head">
+            <label for="wcWindRange" data-i18n="wcWindLabel">Wind speed</label>
+            <output id="wcWindVal" for="wcWindRange">25 km/h</output>
+          </div>
+          <input type="range" id="wcWindRange" min="0" max="100" step="1" value="25" />
+        </div>
+        <p class="wc-note" data-i18n="wcFormulaNote">NWS wind chill formula applies at or below 10 °C (50 °F) with wind ≥ 4.8 km/h (3 mph).</p>
+      </div>
+
+      <div class="wc-result" id="wcResultCard" data-risk="warn" aria-live="polite">
+        <div class="wc-result-top">
+          <span class="wc-label" data-i18n="wcResultLabel">Wind chill</span>
+          <span class="wc-badge" id="wcRiskBadge">Danger</span>
+        </div>
+        <div class="wc-big" id="wcFeelsVal">-19°C</div>
+        <div class="wc-frost-line">
+          <span class="wc-frost-label" data-i18n="wcFrostLabel">Frostbite risk</span>
+          <strong id="wcFrostTime">Frostbite possible in 20–30 min</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLIST ============ -->
+  <section class="panel" id="checklist" aria-labelledby="checklistHeading">
+    <div class="panel-head">
+      <div>
+        <h2 id="checklistHeading" class="panel-title" data-i18n="checklistHeading">Storm prep checklist</h2>
+        <p class="panel-sub" data-i18n="checklistSub">Work top to bottom. Your progress is saved locally on this device so you can close the tab and resume offline.</p>
+      </div>
+      <div class="panel-head-actions">
+        <div class="filter-pills" id="checklistFilter" role="group" aria-label="Filter checklist items">
+          <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-pill" data-filter="todo" aria-pressed="false" data-i18n="filterTodo">Remaining</button>
+          <button type="button" class="filter-pill" data-filter="done" aria-pressed="false" data-i18n="filterDone">Done</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetChecklist" data-i18n="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-top">
+        <span id="progressText">0 of 0 complete</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress" role="progressbar" aria-labelledby="progressText" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-note" id="progressNote">Start with heat and water — those are the two things that fail first.</p>
+    </div>
+
+    <form class="custom-add" id="customCheckForm" autocomplete="off">
+      <label class="visually-hidden" for="customItemInput" data-i18n="customItemPh">Add a custom prep item</label>
+      <input type="text" id="customItemInput" maxlength="90" placeholder="Add a custom prep item (e.g. Salt front steps)" data-i18n-placeholder="customItemPh" />
+      <button type="submit" class="btn btn-secondary btn-sm">
+        <svg aria-hidden="true"><use href="#i-plus"/></svg> <span data-i18n="addItemBtn">Add item</span>
+      </button>
+    </form>
+
+    <div class="checklist" id="checklistList"></div>
+  </section>
+
+  <!-- ============ KIT BUILDER ============ -->
+  <section class="panel" id="kit" aria-labelledby="kitHeading">
+    <div class="panel-head">
+      <div>
+        <h2 id="kitHeading" class="panel-title" data-i18n="kitHeading">Emergency kit builder</h2>
+        <p class="panel-sub" data-i18n="kitSub">Tell us who's in the house. We'll size a FEMA 3-day supply list and add tailored provisions for vulnerable household members.</p>
+      </div>
+    </div>
+
+    <div class="kit-layout">
+      <form class="kit-form" id="kitForm">
+        <div class="field">
+          <label for="householdSize" class="field-label" data-i18n="householdLabel">People in your household</label>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="sizeDown" aria-label="One fewer person" data-i18n-aria="sizeDownAria">
+              <svg aria-hidden="true"><use href="#i-minus"/></svg>
+            </button>
+            <input type="number" id="householdSize" name="size" min="1" max="12" step="1" value="2" inputmode="numeric" />
+            <button type="button" class="step-btn" id="sizeUp" aria-label="One more person" data-i18n-aria="sizeUpAria">
+              <svg aria-hidden="true"><use href="#i-plus"/></svg>
+            </button>
+          </div>
+          <p class="field-hint" data-i18n="householdHint">Include everyone who lives there, infants to grandparents.</p>
+        </div>
+
+        <fieldset class="field toggles">
+          <legend data-i18n="togglesLegend">Anyone in the household who…</legend>
+          <label class="toggle">
+            <input type="checkbox" id="optElderly" />
+            <span class="toggle-box" aria-hidden="true"></span>
+            <span class="toggle-text"><strong data-i18n="optElderlyTitle">is 65 or older</strong><small data-i18n="optElderlyDesc">Needs a 7-day medication buffer and a check-in plan</small></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="optChildren" />
+            <span class="toggle-box" aria-hidden="true"></span>
+            <span class="toggle-text"><strong data-i18n="optChildrenTitle">is a child under 12</strong><small data-i18n="optChildrenDesc">Diapers, formula, kid-sized layers, comfort items</small></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="optPets" />
+            <span class="toggle-box" aria-hidden="true"></span>
+            <span class="toggle-text"><strong data-i18n="optPetsTitle">has a pet</strong><small data-i18n="optPetsDesc">Food, water, carrier, leash, records</small></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="optMedical" />
+            <span class="toggle-box" aria-hidden="true"></span>
+            <span class="toggle-text"><strong data-i18n="optMedicalTitle">has a medical or mobility need</strong><small data-i18n="optMedicalDesc">Power-dependent equipment, insulin, spare glasses</small></span>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-wide" data-i18n="buildKitBtn">Build my kit</button>
+      </form>
+
+      <div class="kit-output" id="kitOutput">
+        <div class="kit-empty" id="kitEmpty">
+          <svg aria-hidden="true"><use href="#i-shield"/></svg>
+          <p><strong data-i18n="kitEmptyTitle">Your list will appear here.</strong></p>
+          <p data-i18n-html="kitEmptyDescHtml">Set your household size and options, then press <em>Build my kit</em>. You can copy it to your phone notes or print it for the fridge.</p>
+        </div>
+
+        <div id="kitResult" hidden>
+          <div class="kit-result-head">
+            <div>
+              <h3 id="kitTitle" data-i18n="kitResultTitle">3-day emergency kit</h3>
+              <p id="kitMeta" class="kit-meta"></p>
+            </div>
+            <div class="kit-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="copyKit">
+                <svg aria-hidden="true"><use href="#i-copy"/></svg> <span data-i18n="copyBtn">Copy</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="printKit">
+                <svg aria-hidden="true"><use href="#i-print"/></svg> <span data-i18n="printBtn">Print</span>
+              </button>
+            </div>
+          </div>
+          <div id="kitList" class="kit-list"></div>
+          <p class="kit-footnote" data-i18n="kitFootnote">Quantities follow FEMA's 3-day baseline: 1 gallon (3.8 L) of water per person per day, plus food and warmth for the same window. Re-check batteries and medication expiry each November.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIRST AID ============ -->
+  <section class="panel" id="firstaid" aria-labelledby="firstAidHeading">
+    <div class="panel-head">
+      <div>
+        <h2 id="firstAidHeading" class="panel-title" data-i18n="firstAidHeading">Cold-weather first aid</h2>
+        <p class="panel-sub" data-i18n="firstAidSub">Cold injuries escalate quickly. Recognize the stage, act on the spot, and call for help early. This guidance does not replace professional medical care.</p>
+      </div>
+    </div>
+
+    <div class="aid-callout aid-callout-top">
+      <svg aria-hidden="true"><use href="#i-phone"/></svg>
+      <p data-i18n-html="aidCalloutHtml"><strong>Call 911 immediately if:</strong> the person is confused, unresponsive, shivering has stopped, skin is hard or turning grey-black, or breathing is slow or irregular. Warm slowly, never rub, and keep them still until help arrives.</p>
+    </div>
+
+    <div class="aid-grid">
+      <article class="aid-card">
+        <header class="aid-head">
+          <div class="aid-icon aid-icon-blue"><svg aria-hidden="true"><use href="#i-heart"/></svg></div>
+          <div>
+            <h3 data-i18n="hypoTitle">Hypothermia</h3>
+            <p data-i18n="hypoSub">Whole-body core temperature drops below 35&nbsp;°C (95&nbsp;°F).</p>
+          </div>
+        </header>
+
+        <div class="aid-section">
+          <h4 class="aid-label" data-i18n="labelRecognize">Recognize it</h4>
+          <ul class="aid-list">
+            <li data-i18n-html="hypoRec1"><strong>Early:</strong> shivering, cold pale skin, numb hands, "cold and clumsy," poor judgment.</li>
+            <li data-i18n-html="hypoRec2"><strong>Moderate:</strong> violent shivering, confusion, slurred speech, stumbling, fumbling zippers.</li>
+            <li data-i18n-html="hypoRec3"><strong>Severe:</strong> shivering <em>stops</em>, drowsiness, stiff muscles, slow pulse, unconsciousness. This is a life-threatening emergency.</li>
+          </ul>
+        </div>
+
+        <div class="aid-section">
+          <h4 class="aid-label aid-label-do" data-i18n="labelDoNow">Do this now</h4>
+          <ol class="aid-list aid-list-num">
+            <li data-i18n-html="hypoDo1"><strong>Call 911.</strong> Any confusion, no shivering, or loss of consciousness — call immediately.</li>
+            <li data-i18n-html="hypoDo2">Move the person indoors or out of the wind. Handle them <strong>gently</strong> — rough movement can trigger a dangerous heart rhythm.</li>
+            <li data-i18n-html="hypoDo3">Remove wet clothing by cutting it off if needed. Dry the skin, then wrap in dry blankets, sleeping bags, or coats — include the head and neck.</li>
+            <li data-i18n-html="hypoDo4">Warm the <strong>core first</strong>: chest, neck, armpits, groin. Use your own body heat, warm blankets, or warm (not hot) packs wrapped in cloth.</li>
+            <li data-i18n-html="hypoDo5">Give warm, sweet, non-alcoholic drinks <strong>only if fully alert and able to swallow</strong>. No caffeine, no alcohol.</li>
+            <li data-i18n-html="hypoDo6">Keep them horizontal and still until help arrives. Monitor breathing — start CPR if they stop breathing.</li>
+          </ol>
+        </div>
+
+        <div class="aid-section aid-section-never">
+          <h4 class="aid-label aid-label-never" data-i18n="labelNever">Never</h4>
+          <ul class="aid-list aid-list-cross">
+            <li data-i18n="hypoNever1">Rub the skin or limbs — it pushes cold blood toward the heart.</li>
+            <li data-i18n="hypoNever2">Put them in a hot bath, hot shower, or in front of a fire.</li>
+            <li data-i18n="hypoNever3">Give alcohol, or let them walk or smoke.</li>
+            <li data-i18n="hypoNever4">Assume they're "just cold" if they've stopped shivering — that's worse, not better.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="aid-card">
+        <header class="aid-head">
+          <div class="aid-icon aid-icon-ice"><svg aria-hidden="true"><use href="#i-snow"/></svg></div>
+          <div>
+            <h3 data-i18n="frostTitle">Frostbite</h3>
+            <p data-i18n="frostSub">Skin and tissue freeze, most often fingers, toes, ears, nose, cheeks.</p>
+          </div>
+        </header>
+
+        <div class="aid-section">
+          <h4 class="aid-label" data-i18n="labelRecognize">Recognize it</h4>
+          <ul class="aid-list">
+            <li data-i18n-html="frostRec1"><strong>Frostnip (reversible):</strong> numb, pale, waxy skin that still feels soft; stings or aches.</li>
+            <li data-i18n-html="frostRec2"><strong>Superficial:</strong> white-yellow skin, firm to the touch, no feeling in the area; may blister later.</li>
+            <li data-i18n-html="frostRec3"><strong>Deep:</strong> hard, wooden, grey-blue or black skin, complete numbness, joint stiffness. Permanent damage is possible — get to an ER.</li>
+          </ul>
+        </div>
+
+        <div class="aid-section">
+          <h4 class="aid-label aid-label-do" data-i18n="labelDoNow">Do this now</h4>
+          <ol class="aid-list aid-list-num">
+            <li data-i18n-html="frostDo1">Get out of the cold and wind. Call 911 for deep frostbite, or if the person also has hypothermia.</li>
+            <li data-i18n-html="frostDo2">Remove wet gloves, socks, rings, watches, and tight boots — before swelling starts.</li>
+            <li data-i18n-html="frostDo3">Warm the area in <strong>water at 37–39&nbsp;°C (98–102&nbsp;°F)</strong> — comfortably warm bath temperature — for 20–30 minutes until the skin is pink and soft again.</li>
+            <li data-i18n-html="frostDo4">If there's no warm water, use body heat: put frostbitten fingers in your armpits, or a bare hand over a frostbitten cheek.</li>
+            <li data-i18n-html="frostDo5">After rewarming, apply a sterile dressing, separate fingers and toes with gauze, and keep the area warm and still.</li>
+            <li data-i18n-html="frostDo6">Give ibuprofen for pain if they can take it. Seek medical care — even mild frostbite deserves a check.</li>
+          </ol>
+        </div>
+
+        <div class="aid-section aid-section-never">
+          <h4 class="aid-label aid-label-never" data-i18n="labelNever">Never</h4>
+          <ul class="aid-list aid-list-cross">
+            <li data-i18n="frostNever1">Rub with snow or massage the tissue.</li>
+            <li data-i18n="frostNever2">Use direct heat — fires, stoves, heating pads, hot water bottles.</li>
+            <li data-i18n="frostNever3">Pop blisters, or walk on frostbitten feet.</li>
+            <li data-i18n="frostNever4">Rewarm if there's any chance of refreezing — freeze-thaw-freeze causes far more damage. Get to shelter first.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTS ============ -->
+  <section class="panel" id="contacts" aria-labelledby="contactsHeading">
+    <div class="panel-head">
+      <div>
+        <h2 id="contactsHeading" class="panel-title" data-i18n="contactsHeading">Emergency contacts</h2>
+        <p class="panel-sub" data-i18n="contactsSub">Save the numbers you'll actually need when the power is out and your phone is at 8%.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid" id="contactGrid">
+      <div id="regionalContacts" class="regional-contacts-slot"></div>
+
+      <div class="contact-card contact-editable">
+        <span class="contact-kicker" data-i18n="cEmKicker">Your local emergency management</span>
+        <div class="editable-row">
+          <label class="input-label" for="emName" data-i18n="cEmNameLabel">Office name</label>
+          <input type="text" id="emName" placeholder="e.g. Hennepin County EM" data-i18n-placeholder="cEmNamePh" />
+          <label class="input-label" for="emPhone" data-i18n="cEmPhoneLabel">Phone number</label>
+          <input type="tel" id="emPhone" placeholder="e.g. (612) 555-0199" data-i18n-placeholder="cEmPhonePh" />
+        </div>
+        <div class="editable-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="emSave" data-i18n="saveDeviceBtn">Save to this device</button>
+          <a class="btn btn-primary btn-sm" id="emCallBtn" href="#" hidden>
+            <svg aria-hidden="true"><use href="#i-phone"/></svg> <span data-i18n="callNowBtn">Call now</span>
+          </a>
+        </div>
+        <p class="save-note" id="emNote" role="status" aria-live="polite" data-i18n="emNoteDefault">Find yours at your county website or ready.gov.</p>
+      </div>
+
+      <div class="contact-card contact-editable">
+        <span class="contact-kicker" data-i18n="cUtilKicker">Utility outage line</span>
+        <div class="editable-row">
+          <label class="input-label" for="utilName" data-i18n="cUtilNameLabel">Power or gas company</label>
+          <input type="text" id="utilName" placeholder="e.g. Xcel Energy" data-i18n-placeholder="cUtilNamePh" />
+          <label class="input-label" for="utilPhone" data-i18n="cUtilPhoneLabel">Outage phone number</label>
+          <input type="tel" id="utilPhone" placeholder="e.g. 1-800-895-1999" data-i18n-placeholder="cUtilPhonePh" />
+        </div>
+        <div class="editable-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="utilSave" data-i18n="saveDeviceBtn">Save to this device</button>
+          <a class="btn btn-primary btn-sm" id="utilCallBtn" href="#" hidden>
+            <svg aria-hidden="true"><use href="#i-phone"/></svg> <span data-i18n="callNowBtn">Call now</span>
+          </a>
+        </div>
+        <p class="save-note" id="utilNote" role="status" aria-live="polite" data-i18n="utilNoteDefault">Report outages and downed lines — never touch a downed wire.</p>
+      </div>
+    </div>
+
+    <div class="warming-block" id="warmingBlock">
+      <div class="warming-head">
+        <div class="warming-head-left">
+          <h3 data-i18n="warmingTitle">Nearby warming places &amp; shelters</h3>
+          <span class="badge badge-live" data-i18n="warmingBadge">Live map data · Verify hours</span>
+        </div>
+        <div class="warming-head-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="warmingRefreshBtn">
+            <svg aria-hidden="true"><use href="#i-refresh"/></svg> <span data-i18n="warmingRefreshBtn">Refresh nearby</span>
+          </button>
+          <a class="btn btn-secondary btn-sm" id="warmingMapSearchLink" href="https://www.google.com/maps/search/warming+center+shelter" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="warmingSearchMapsBtn">Search on Google Maps</span>
+          </a>
+        </div>
+      </div>
+      <p class="warming-note" data-i18n-html="warmingNoteHtml">Real public shelters, community centers, and libraries near your selected city via OpenStreetMap. <strong>Always call 211 or local emergency management to confirm winter warming hours before traveling.</strong></p>
+      <ul class="warming-list" id="warmingList" aria-live="polite">
+        <li class="warming-state"><span class="spinner" aria-hidden="true"></span> <span data-i18n="warmingLoading">Searching nearby shelters, community centers, and libraries…</span></li>
+      </ul>
+      <p class="warming-disclaimer" data-i18n="warmingDisclaimer">Public facility locations from OpenStreetMap (within 8 km). Facility hours and overnight eligibility change during storms — verify locally or call 211; in an emergency, call 911.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><svg aria-hidden="true"><use href="#i-snow"/></svg> <span data-i18n="brandTitle">Winter Emergency Hub</span></p>
+      <p data-i18n="footerDesc">Built for Hackstead: Winterfest — Winter Emergency Services. Weather by Open-Meteo. No accounts, no tracking, no API keys.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.ready.gov/winter-weather" target="_blank" rel="noopener" data-i18n="footerReady">Ready.gov winter weather</a>
+      <a href="https://www.weather.gov/safety/cold" target="_blank" rel="noopener" data-i18n="footerNws">NWS cold safety</a>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </div>
+  </div>
+  <p class="footer-legal" data-i18n="footerLegal">Guidance is educational. In an emergency, call 911. Verify all local contacts and warming center details with your city or county.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
